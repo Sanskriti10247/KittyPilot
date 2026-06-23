@@ -1,0 +1,17 @@
+# KittyPilot - Adorable AI-Powered Browser Control System
+
+# Browser automation
+playwright>=1.40.0
+
+# AI Providers
+google-genai>=1.0.0
+huggingface_hub>=0.25.0
+
+# Beautiful terminal UI
+rich>=13.0.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Image optimization (resize screenshots before API calls)
+Pillow>=10.0.0
