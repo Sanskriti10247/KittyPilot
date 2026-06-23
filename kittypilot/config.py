@@ -28,10 +28,11 @@ DEFAULT_HEADLESS = False
 # Default task for the agent
 DEFAULT_TASK = (
     "Navigate to https://ui.shadcn.com/docs/forms/react-hook-form , "
-    "find the form on the page, and fill in the Username field "
-    "with 'KittyPilot_User'. If there is a description or bio field, "
-    "fill it with 'Automated by KittyPilot - Hello Kitty\\'s favorite browser helper 🐾'. "
-    "After filling, submit the form if possible."
+    "scroll down to find the form on the page, "
+    "click on the Username input field and type 'Sanskriti10247', "
+    "then look for a Bio or Description textarea field and fill it with "
+    "'Hello! This form was filled autonomously by KittyPilot, an AI-powered browser automation agent.', "
+    "then click the Submit button to submit the form."
 )
 
 # Runs parent directory

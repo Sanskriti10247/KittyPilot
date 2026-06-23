@@ -68,9 +68,9 @@ You MUST respond ONLY with a clean JSON object containing the next tool and argu
 - Always check the visible interactive elements list first. To click/type on any element, find its coordinates (x, y) from the list for high precision.
 - Make sure to click on an input field to focus it BEFORE using send_keys to type.
 - Scroll if the elements you need to interact with are outside the current viewport.
-- Take screenshots after key operations to ensure the page has updated as expected.
 - Signal done once all task objectives are fully met.
 - Keep operations efficient and clean.
+- CRITICAL: Once you have clicked the submit button or performed the final step requested in the target objective, do not click the submit button again or repeat the submission. Immediately call the `done` tool with a summary of the accomplishments.
 
 ## Environment Constants
 - Browser Viewport Size: {viewport_width}x{viewport_height} pixels.
@@ -261,7 +261,21 @@ class KittyPilotAgent:
             if history_text:
                 user_message += f"## Action History\n{history_text}\n\n"
 
+            # Check for potential click loops (e.g., repeating clicks on submit button)
+            loop_warning = ""
+            if self.history:
+                last_action = self.history[-1]
+                if last_action.get("tool") == "click_on_screen" and last_action.get("success"):
+                    loop_warning = (
+                        "⚠️  IMPORTANT: In the previous step, you successfully clicked on coordinates on the screen. "
+                        "If that click was on a 'Submit', 'Save', or similar button to complete/submit a form, do NOT click "
+                        "it again. The action has already been performed. Call the `done` tool immediately to finish the task.\n\n"
+                    )
+
             user_message += f"{elements_text}\n\n"
+
+            if loop_warning:
+                user_message += f"{loop_warning}"
 
             user_message += (
                 "## Current State\n"

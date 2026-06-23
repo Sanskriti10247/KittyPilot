@@ -122,8 +122,11 @@ def main():
     url = args.url
     task = args.task
 
-    # Prompt user interactively if interactive flag is set, or if run without args
-    if args.interactive or (not url and not task and not args.task):
+    # Interactive mode: prompt the user for URL and task
+    # Trigger interactively if requested via CLI, OR if no URL/task args are provided and we are in a terminal (TTY)
+    interactive_by_default = not args.url and not args.task and sys.stdin.isatty()
+
+    if args.interactive or interactive_by_default:
         ui.console.print("\n[bold #FF4081]🐱  Interactive Task Setup[/bold #FF4081]")
         choice = ui.console.input("  ❓  Run default Shadcn Form demo? (y/n) [y]: ").strip().lower()
         if choice in ('n', 'no'):
@@ -135,7 +138,7 @@ def main():
             while not task:
                 task = ui.console.input("  ❌  Task description cannot be empty. Enter task: ").strip()
 
-    # Prepend URL navigation to the task if URL is specified
+    # Determine the final task — CLI args > interactive > default
     if url and task:
         if not url.startswith(("http://", "https://")):
             url = "https://" + url
@@ -146,8 +149,7 @@ def main():
         if not url.startswith(("http://", "https://")):
             url = "https://" + url
         config.task = f"Navigate to {url} and explore the page."
-    elif args.task:
-        config.task = args.task
+    # else: use DEFAULT_TASK from config (Shadcn form demo)
 
     # Validate configuration after applying overrides and prompts
     if not validate_config(config):
